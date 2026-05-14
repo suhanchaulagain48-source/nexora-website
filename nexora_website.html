@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Nexora – AI-powered business productivity platform for companies, startups, agencies, and freelancers."/>
+<meta name="theme-color" content="#0a0a0a"/>
+<title>Nexora – Run Your Business Smarter With AI</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--bg2:#111;--bg3:#161616;--bg4:#1c1c1c;
+  --border:#2a2a2a;--border2:#333;
+  --text:#f5f5f5;--text2:#a0a0a0;--text3:#666;
+  --accent:#fff;--accent2:#e0e0e0;
+  --glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.08);
+  --radius:12px;--radius2:8px;--radius3:20px;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all .3s;backdrop-filter:blur(0px)}
+nav.scrolled{background:rgba(10,10,10,.92);border-color:var(--border);backdrop-filter:blur(20px)}
+.nav-logo{font-size:1.35rem;font-weight:700;color:var(--text);letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.nav-logo span{width:28px;height:28px;background:var(--text);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.nav-logo span svg{width:16px;height:16px;fill:var(--bg)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--radius2);font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;border:1px solid transparent;letter-spacing:-.01em}
+.btn-ghost{background:transparent;color:var(--text2);border-color:var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);background:var(--glass)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:hover{background:#e0e0e0;transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,255,255,.15)}
+.btn-lg{padding:14px 28px;font-size:.95rem;border-radius:var(--radius)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--glass);border-color:var(--border2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--text2);transition:all .3s}
+@media(max-width:768px){.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:1.5rem 5%;gap:1rem}.nav-links.open{display:flex}.hamburger{display:flex}.nav-cta .btn-ghost{display:none}}
+
+/* SECTIONS */
+section{padding:7rem 5%}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:1.5rem}
+.section-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--text3)}
+h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:700;line-height:1.08;letter-spacing:-.05em;color:var(--text)}
+h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.12;letter-spacing:-.04em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}
+p{color:var(--text2)}
+
+/* HERO */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:10rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{position:relative;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass2);border:1px solid var(--border2);border-radius:999px;padding:7px 16px;margin-bottom:2rem;font-size:.8rem;color:var(--text2)}
+.hero-badge-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.9)}}
+.hero h1{margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#fff 0%,#666 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;margin-bottom:2.5rem;line-height:1.7}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:4rem}
+.hero-stats{display:flex;gap:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-item .stat-num{font-size:1.8rem;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+.stat-item .stat-label{font-size:.8rem;color:var(--text3);margin-top:2px}
+
+/* TRUSTED */
+#trusted{padding:4rem 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trusted-inner{display:flex;flex-direction:column;align-items:center;gap:2.5rem}
+.trusted-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text3)}
+.trusted-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;align-items:center}
+.trusted-logo{font-size:.95rem;font-weight:600;color:var(--text3);letter-spacing:-.02em;transition:color .2s}
+.trusted-logo:hover{color:var(--text2)}
+
+/* FEATURES */
+.features-header{max-width:600px;margin-bottom:4rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border)}
+.feature-card{background:var(--bg);padding:2.5rem;transition:background .2s}
+.feature-card:hover{background:var(--bg3)}
+.feature-icon{width:44px;height:44px;border:1px solid var(--border2);border-radius:var(--radius2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.feature-icon svg{width:20px;height:20px;stroke:var(--text2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.feature-card h3{color:var(--text);margin-bottom:.75rem}
+.feature-card p{font-size:.9rem;line-height:1.7}
+
+/* AI SHOWCASE */
+#ai{background:var(--bg)}
+.ai-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+@media(max-width:900px){.ai-inner{grid-template-columns:1fr;gap:3rem}}
+.ai-chat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.ai-chat-header{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500}
+.ai-status{width:8px;height:8px;background:#4ade80;border-radius:50%}
+.ai-messages{padding:1.5rem;display:flex;flex-direction:column;gap:1rem;min-height:300px}
+.ai-msg{max-width:85%;padding:12px 16px;border-radius:var(--radius2);font-size:.875rem;line-height:1.6}
+.ai-msg.user{align-self:flex-end;background:var(--glass2);border:1px solid var(--border);color:var(--text)}
+.ai-msg.bot{align-self:flex-start;background:var(--bg3);border:1px solid var(--border);color:var(--text2)}
+.ai-input-bar{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:10px}
+.ai-input-bar input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:10px 14px;color:var(--text);font-size:.875rem;outline:none}
+.ai-input-bar input::placeholder{color:var(--text3)}
+.ai-input-bar button{background:var(--text);color:var(--bg);border:none;border-radius:var(--radius2);padding:10px 16px;cursor:pointer;font-size:.875rem;font-weight:500}
+
+/* ANALYTICS */
+#analytics .analytics-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+@media(max-width:900px){#analytics .analytics-inner{grid-template-columns:1fr;gap:3rem}}
+.chart-preview{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.chart-title{font-size:.9rem;font-weight:500;color:var(--text)}
+.chart-pill{font-size:.75rem;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);padding:4px 10px;border-radius:999px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:140px;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--glass2);border:1px solid var(--border2);transition:all .3s;min-height:20px}
+.bar.active{background:var(--text);border-color:var(--text)}
+.bar-label{font-size:.7rem;color:var(--text3)}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.metric-mini{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem}
+.metric-mini .val{font-size:1.4rem;font-weight:700;letter-spacing:-.03em;color:var(--text)}
+.metric-mini .lbl{font-size:.75rem;color:var(--text3);margin-top:2px}
+.metric-mini .chg{font-size:.75rem;color:#4ade80}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.testi-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:border-color .2s}
+.testi-card:hover{border-color:var(--border2)}
+.testi-quote{font-size:.95rem;line-height:1.7;color:var(--text2);margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:var(--text2)}
+.testi-name{font-size:.875rem;font-weight:500;color:var(--text)}
+.testi-role{font-size:.78rem;color:var(--text3)}
+.stars{display:flex;gap:2px;margin-bottom:1rem}
+.star{color:#f59e0b;font-size:.85rem}
+
+/* PRICING */
+#pricing{background:var(--bg2)}
+.pricing-header{text-align:center;max-width:500px;margin:0 auto 3.5rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:960px;margin:0 auto}
+.pricing-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:all .2s;position:relative}
+.pricing-card.featured{border-color:var(--text);background:var(--bg3)}
+.pricing-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:.72rem;font-weight:600;padding:4px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.plan-name{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:1rem}
+.plan-price{font-size:2.8rem;font-weight:700;letter-spacing:-.05em;color:var(--text);line-height:1}
+.plan-price sup{font-size:1rem;font-weight:500;vertical-align:top;margin-top:6px;margin-right:2px}
+.plan-price sub{font-size:.875rem;font-weight:400;color:var(--text2)}
+.plan-desc{font-size:.875rem;color:var(--text2);margin:1rem 0 1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.plan-features li{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--text2)}
+.check{width:18px;height:18px;border-radius:50%;background:var(--glass2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check svg{width:10px;height:10px;stroke:var(--text2);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pricing-card.featured .check{background:rgba(255,255,255,.1);border-color:var(--border2)}
+.pricing-card.featured .check svg{stroke:var(--text)}
+
+/* FAQ */
+#faq{background:var(--bg)}
+.faq-inner{max-width:720px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:3rem}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--text);font-size:.95rem;font-weight:500;text-align:left;gap:1rem}
+.faq-q span{flex:1}
+.faq-icon{width:24px;height:24px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s}
+.faq-icon svg{width:12px;height:12px;stroke:var(--text2);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .3s}
+.faq-item.open .faq-icon{border-color:var(--text)}
+.faq-item.open .faq-icon svg{stroke:var(--text);transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+.faq-a p{color:var(--text2);font-size:.9rem;padding-bottom:1.5rem;line-height:1.8}
+
+/* DASHBOARD */
+#dashboard{background:var(--bg2)}
+.dash-preview{background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:3rem}
+.dash-topbar{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.dash-title{font-size:.9rem;font-weight:600;color:var(--text)}
+.dash-tabs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:4px}
+.dash-tab{font-size:.78rem;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--text2);transition:all .2s}
+.dash-tab.active{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.dash-body{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+@media(max-width:700px){.dash-body{grid-template-columns:repeat(2,1fr)}}
+.dash-stat{background:var(--bg);padding:1.5rem}
+.dash-stat-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.dash-stat-val{font-size:1.6rem;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+.dash-stat-chg{font-size:.78rem;margin-top:4px}
+.chg-up{color:#4ade80}.chg-dn{color:#f87171}
+.dash-main{display:grid;grid-template-columns:1fr 320px;gap:1px;background:var(--border)}
+@media(max-width:900px){.dash-main{grid-template-columns:1fr}}
+.dash-chart-area{background:var(--bg);padding:1.5rem}
+.dash-section-title{font-size:.8rem;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.5rem}
+.line-chart{height:180px;position:relative;overflow:hidden}
+.line-chart svg{width:100%;height:100%}
+.dash-sidebar{background:var(--bg);padding:1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.ai-widget{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem}
+.ai-widget-header{display:flex;align-items:center;gap:8px;margin-bottom:1rem;font-size:.8rem;font-weight:500;color:var(--text)}
+.ai-dot{width:8px;height:8px;background:#4ade80;border-radius:50%}
+.ai-suggestion{font-size:.8rem;color:var(--text2);line-height:1.6;margin-bottom:.75rem}
+.ai-btn{font-size:.75rem;padding:6px 12px;border-radius:var(--radius2);border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;width:100%;text-align:left}
+.activity-list{display:flex;flex-direction:column;gap:.75rem}
+.activity-item{display:flex;align-items:center;gap:10px}
+.activity-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.activity-text{font-size:.8rem;color:var(--text2);flex:1}
+.activity-time{font-size:.72rem;color:var(--text3)}
+.dash-tasks{background:var(--bg);padding:1.5rem;border-top:1px solid var(--border)}
+.task-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.task-item{display:flex;align-items:center;gap:10px;padding:.75rem 1rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2)}
+.task-check{width:16px;height:16px;border:1.5px solid var(--border2);border-radius:4px;flex-shrink:0}
+.task-check.done{background:var(--text);border-color:var(--text);display:flex;align-items:center;justify-content:center}
+.task-check.done::after{content:'✓';font-size:.6rem;color:var(--bg)}
+.task-name{font-size:.85rem;color:var(--text);flex:1}
+.task-name.done{color:var(--text3);text-decoration:line-through}
+.task-pri{font-size:.7rem;padding:2px 8px;border-radius:999px;font-weight:500}
+.pri-high{background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.2)}
+.pri-med{background:rgba(251,191,36,.1);color:#f59e0b;border:1px solid rgba(251,191,36,.2)}
+.pri-low{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:flex-start}
+@media(max-width:900px){.contact-inner{grid-template-columns:1fr;gap:3rem}}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.contact-point{display:flex;align-items:flex-start;gap:1rem}
+.contact-icon{width:40px;height:40px;border:1px solid var(--border);border-radius:var(--radius2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:18px;height:18px;stroke:var(--text2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.contact-form{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.form-group label{font-size:.8rem;color:var(--text2);font-weight:500}
+.form-group input,.form-group textarea,.form-group select{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:10px 14px;color:var(--text);font-size:.875rem;outline:none;font-family:var(--font);transition:border-color .2s;width:100%}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--border2)}
+.form-group textarea{resize:vertical;min-height:120px}
+
+/* AUTH */
+#auth{background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 5%}
+.auth-container{width:100%;max-width:440px}
+.auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem}
+.auth-tabs{display:flex;margin-bottom:2rem;background:var(--bg3);border-radius:var(--radius2);padding:4px}
+.auth-tab{flex:1;text-align:center;padding:8px;font-size:.875rem;cursor:pointer;color:var(--text3);border-radius:6px;transition:all .2s;font-weight:500}
+.auth-tab.active{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.auth-form{display:none}.auth-form.active{display:block}
+.social-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:var(--radius2);background:transparent;color:var(--text2);cursor:pointer;font-size:.875rem;font-family:var(--font);margin-bottom:.75rem;transition:all .2s}
+.social-btn:hover{background:var(--glass);border-color:var(--border2);color:var(--text)}
+.or-divider{display:flex;align-items:center;gap:1rem;margin:1.25rem 0;font-size:.78rem;color:var(--text3)}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:768px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-top{grid-template-columns:1fr}}
+.footer-brand p{font-size:.875rem;color:var(--text3);margin-top:.75rem;max-width:260px;line-height:1.7}
+.footer-col h4{font-size:.8rem;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.footer-col a{display:block;font-size:.875rem;color:var(--text3);text-decoration:none;margin-bottom:.625rem;transition:color .2s}
+.footer-col a:hover{color:var(--text2)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.8rem;color:var(--text3)}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+#home.active,#page-home.active{display:flex;flex-direction:column}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.5rem;font-size:.875rem;color:var(--text);z-index:999;transform:translateY(100px);opacity:0;transition:all .3s;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+
+/* RESPONSIVE TWEAKS */
+@media(max-width:600px){.hero-stats{gap:1.5rem;flex-wrap:wrap}section{padding:5rem 5%}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home');return false">
+    <span><svg viewBox="0 0 16 16"><path d="M8 1L15 5V11L8 15L1 11V5Z"/></svg></span>
+    Nexora
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" onclick="showPage('home');return false">Home</a>
+    <a href="#" onclick="showPage('features');return false">Features</a>
+    <a href="#" onclick="showPage('pricing');return false">Pricing</a>
+    <a href="#" onclick="showPage('dashboard');return false">Dashboard</a>
+    <a href="#" onclick="showPage('contact');return false">Contact</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-ghost" onclick="showPage('auth');return false">Sign in</a>
+    <a href="#" class="btn btn-primary" onclick="showPage('auth');return false">Start Free Trial</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="page-home">
+
+<!-- HERO -->
+<section id="home" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up"><span class="hero-badge-dot"></span>Now with GPT-4 powered automation</div>
+    <h1 class="fade-up delay-1">Run Your Business<br><em>Smarter With AI</em></h1>
+    <p class="hero-sub fade-up delay-2">Nexora helps businesses manage tasks, clients, analytics, invoices, and automation in one intelligent platform.</p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="#" class="btn btn-primary btn-lg" onclick="showPage('auth');return false">Start Free Trial →</a>
+      <a href="#" class="btn btn-outline btn-lg" onclick="showPage('dashboard');return false">▶ Watch Demo</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat-item"><div class="stat-num">12k+</div><div class="stat-label">Active businesses</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Customer satisfaction</div></div>
+      <div class="stat-item"><div class="stat-num">4.2×</div><div class="stat-label">Average productivity boost</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED -->
+<div id="trusted" style="padding:2.5rem 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="trusted-inner">
+    <span class="trusted-label">Trusted by teams at</span>
+    <div class="trusted-logos">
+      <span class="trusted-logo">Vercel</span>
+      <span class="trusted-logo">Stripe</span>
+      <span class="trusted-logo">Figma</span>
+      <span class="trusted-logo">Linear</span>
+      <span class="trusted-logo">Notion</span>
+      <span class="trusted-logo">Loom</span>
+      <span class="trusted-logo">Pitch</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES OVERVIEW -->
+<section>
+  <div class="section-tag">Platform</div>
+  <div class="features-header">
+    <h2>Everything your business needs, unified</h2>
+    <p style="margin-top:1rem;font-size:1rem">Eight powerful modules, one seamless workspace. No switching between apps.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <h3>AI Assistant</h3>
+      <p>An always-on intelligent co-pilot that drafts emails, summarizes meetings, and surfaces insights before you even ask.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <h3>Task Management</h3>
+      <p>Kanban boards, smart lists, and deadline tracking with AI-powered priority suggestions across your entire team.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h3>CRM</h3>
+      <p>Track leads, deals, and client relationships with an AI engine that scores opportunities and predicts churn.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+      <h3>Invoice Generation</h3>
+      <p>Create, send, and track professional invoices in seconds. Auto-reminders and payment reconciliation built in.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <h3>Team Collaboration</h3>
+      <p>Shared workspaces, threaded comments, real-time co-editing, and role-based access for every team structure.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Business Analytics</h3>
+      <p>Live dashboards with AI-generated commentary. Understand revenue trends, team performance, and growth levers instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Automation Workflows</h3>
+      <p>Drag-and-drop workflow builder with 200+ app integrations. Automate repetitive tasks and let AI handle the logic.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Real-time Dashboard</h3>
+      <p>A single source of truth for your business. Monitor KPIs, team activity, and pipeline from one intelligent view.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI SHOWCASE -->
+<section id="ai">
+  <div class="ai-inner">
+    <div>
+      <div class="section-tag">AI Assistant</div>
+      <h2>Your smartest team member, always on</h2>
+      <p style="margin-top:1.25rem;font-size:1rem;max-width:440px">Nexora's AI understands your business context — clients, tasks, revenue, and history — to give you answers, not just information.</p>
+      <div style="display:flex;flex-direction:column;gap:.875rem;margin-top:2.5rem">
+        <div style="display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text2)">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#4ade80;flex-shrink:0">✓</div>
+          Drafts proposals, emails & client reports
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text2)">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#4ade80;flex-shrink:0">✓</div>
+          Answers business questions from your data
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text2)">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#4ade80;flex-shrink:0">✓</div>
+          Surfaces at-risk clients before they churn
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text2)">
+          <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#4ade80;flex-shrink:0">✓</div>
+          Auto-schedules meetings & follow-ups
+        </div>
+      </div>
+    </div>
+    <div class="ai-chat">
+      <div class="ai-chat-header">
+        <div class="ai-status"></div>
+        Nexora AI · Business Assistant
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg user">What's my revenue this month vs last month?</div>
+        <div class="ai-msg bot">📈 Revenue this month is <strong style="color:var(--text)">$48,320</strong> — up 23.4% from last month's $39,150. Your top performing client is Acme Corp at $12,800. Would you like me to generate a detailed breakdown or draft a performance report?</div>
+        <div class="ai-msg user">Draft a follow-up email for overdue invoices</div>
+        <div class="ai-msg bot">Done. I've drafted professional follow-up emails for 3 overdue invoices totaling $8,200. Ready to send to Bright Labs, Nova Agency, and Peak Co. Shall I schedule them for tomorrow at 9 AM?</div>
+      </div>
+      <div class="ai-input-bar">
+        <input type="text" placeholder="Ask Nexora anything about your business…" id="aiInput"/>
+        <button onclick="aiChat()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics">
+  <div class="analytics-inner">
+    <div class="chart-preview">
+      <div class="chart-header">
+        <span class="chart-title">Monthly Revenue</span>
+        <span class="chart-pill">↑ 23.4%</span>
+      </div>
+      <div class="bars">
+        <div class="bar-wrap"><div class="bar" style="height:50%"></div><div class="bar-label">Jan</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:65%"></div><div class="bar-label">Feb</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:45%"></div><div class="bar-label">Mar</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:78%"></div><div class="bar-label">Apr</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:60%"></div><div class="bar-label">May</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:85%"></div><div class="bar-label">Jun</div></div>
+        <div class="bar-wrap"><div class="bar active" style="height:100%"></div><div class="bar-label">Jul</div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-mini"><div class="val">$48.3k</div><div class="lbl">This month</div><div class="chg">↑ 23.4%</div></div>
+        <div class="metric-mini"><div class="val">94.2%</div><div class="lbl">Retention</div><div class="chg">↑ 2.1%</div></div>
+        <div class="metric-mini"><div class="val">142</div><div class="lbl">Active clients</div><div class="chg">↑ 18 new</div></div>
+        <div class="metric-mini"><div class="val">3.8d</div><div class="lbl">Avg. close time</div><div class="chg">↓ 0.5d faster</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Analytics</div>
+      <h2>Decisions backed by real intelligence</h2>
+      <p style="margin-top:1.25rem;font-size:1rem;max-width:440px">Nexora's analytics layer reads your business data and translates it into clear, actionable insights — not just charts.</p>
+      <a href="#" class="btn btn-primary" style="margin-top:2rem" onclick="showPage('dashboard');return false">Explore Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag">Testimonials</div>
+  <h2>Loved by teams worldwide</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testi-quote">"Nexora replaced five tools we were paying for. The AI assistant alone saves our team 12 hours a week. It's the closest thing to having a full-time ops person."</p>
+      <div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sarah Kim</div><div class="testi-role">COO, Bright Labs</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testi-quote">"The CRM and invoicing combination is genius. We went from chasing payments to having everything automated. Revenue grew 31% in our first quarter using Nexora."</p>
+      <div class="testi-author"><div class="testi-avatar">MR</div><div><div class="testi-name">Marcus Reeve</div><div class="testi-role">Founder, Nova Agency</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testi-quote">"As a freelancer, I needed one tool that could do it all. Nexora is that tool. The analytics dashboard makes me look like I have an entire data team behind me."</p>
+      <div class="testi-author"><div class="testi-avatar">AL</div><div><div class="testi-name">Aisha Larsen</div><div class="testi-role">Independent Consultant</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section id="pricing" style="background:var(--bg2)">
+  <div class="pricing-header">
+    <div class="section-tag" style="margin-left:auto;margin-right:auto">Pricing</div>
+    <h2 style="margin-top:.5rem">Simple, transparent pricing</h2>
+    <p style="margin-top:.75rem">No hidden fees. Cancel anytime. Start free.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>$</sup>0<sub>/mo</sub></div>
+      <p class="plan-desc">Perfect for freelancers and solopreneurs getting started.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Up to 5 projects</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>AI Assistant (50 queries/mo)</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Basic analytics</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>5 invoices/month</li>
+      </ul>
+      <a href="#" class="btn btn-outline" style="width:100%;justify-content:center" onclick="showPage('auth');return false">Get started free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sup>$</sup>49<sub>/mo</sub></div>
+      <p class="plan-desc">For growing teams that need full power and automation.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited projects</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>AI Assistant (unlimited)</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Advanced analytics + reports</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>CRM + Invoice automation</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Team collaboration (10 seats)</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>50+ automation workflows</li>
+      </ul>
+      <a href="#" class="btn btn-primary" style="width:100%;justify-content:center" onclick="showPage('auth');return false">Start free trial</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><sup>$</sup>149<sub>/mo</sub></div>
+      <p class="plan-desc">Custom power for large organizations and agencies.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Everything in Pro</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited team seats</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Custom AI training</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>SSO & audit logs</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Dedicated account manager</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>SLA & priority support</li>
+      </ul>
+      <a href="#" class="btn btn-outline" style="width:100%;justify-content:center" onclick="showPage('contact');return false">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-tag" style="margin-left:auto;margin-right:auto">FAQ</div>
+      <h2 style="margin-top:.5rem">Questions? We have answers.</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Is there a free trial for the Pro plan?</span><div class="faq-icon"><svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></div></button>
+      <div class="faq-a"><p>Yes — every paid plan comes with a 14-day free trial, no credit card required. You get full access to all Pro features and can upgrade or cancel at any time.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>How does the AI Assistant work?</span><div class="faq-icon"><svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></div></button>
+      <div class="faq-a"><p>Nexora's AI is trained on your business context — your clients, tasks, invoices, and communications. It uses this to answer questions, surface insights, and automate actions specific to your workflow, not generic responses.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Can I migrate from another tool?</span><div class="faq-icon"><svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></div></button>
+      <div class="faq-a"><p>Absolutely. We support one-click import from Notion, Asana, HubSpot, QuickBooks, and more. Our onboarding team assists Enterprise customers with custom migrations at no extra cost.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Is my data secure?</span><div class="faq-icon"><svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></div></button>
+      <div class="faq-a"><p>Nexora is SOC 2 Type II certified, GDPR compliant, and uses end-to-end encryption for all data in transit and at rest. We never sell your data or use it to train external models.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Do you offer annual billing?</span><div class="faq-icon"><svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg></div></button>
+      <div class="faq-a"><p>Yes — annual billing saves you 20% compared to monthly pricing. Switch to annual at any time from your account settings, and we'll prorate any remaining balance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo"><span><svg viewBox="0 0 16 16" fill="black"><path d="M8 1L15 5V11L8 15L1 11V5Z"/></svg></span> Nexora</div>
+      <p>The AI-powered business platform for modern teams. Run smarter, grow faster.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4><a href="#" onclick="showPage('features');return false">Features</a><a href="#" onclick="showPage('pricing');return false">Pricing</a><a href="#" onclick="showPage('dashboard');return false">Dashboard</a><a href="#">Changelog</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#" onclick="showPage('contact');return false">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a><a href="#">Cookies</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Nexora Inc. All rights reserved.</p><p style="font-size:.8rem;color:var(--text3)">Built for modern businesses.</p></div>
+</footer>
+
+</div><!-- /page-home -->
+
+<!-- ===================== FEATURES PAGE ===================== -->
+<div class="page" id="page-features">
+<nav style="position:relative;background:var(--bg2);border-bottom:1px solid var(--border)"></nav>
+<section style="padding-top:8rem">
+  <div class="section-tag">Features</div>
+  <h1 style="max-width:600px;margin-bottom:1rem">Every tool your business needs</h1>
+  <p style="max-width:540px;font-size:1.05rem;margin-bottom:4rem">Eight deeply integrated modules designed to eliminate tool sprawl and give your team a single, powerful workspace.</p>
+
+  <div style="display:grid;gap:1px;background:var(--border)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)">
+      <div style="background:var(--bg);padding:3rem">
+        <div class="section-tag">Module 01</div>
+        <h2 style="margin:1rem 0 .75rem">AI Assistant</h2>
+        <p style="max-width:380px">Your intelligent business co-pilot. It reads your data, understands your context, and helps you move faster on every decision — from drafting proposals to forecasting revenue.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;font-size:.85rem;color:var(--text2)">Natural language queries</div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;font-size:.85rem;color:var(--text2)">Auto-draft emails & docs</div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;font-size:.85rem;color:var(--text2)">Business-aware answers</div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;font-size:.85rem;color:var(--text2)">Smart scheduling</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:3rem;display:flex;align-items:center;justify-content:center">
+        <div class="ai-chat" style="width:100%;max-width:380px">
+          <div class="ai-chat-header"><div class="ai-status"></div>Nexora AI</div>
+          <div class="ai-messages" style="min-height:200px">
+            <div class="ai-msg user">Summarize Q2 performance</div>
+            <div class="ai-msg bot">Q2 was your strongest quarter yet: $142k revenue (+34% YoY), 26 new clients, and a 96% retention rate. Top growth driver: the agency segment, up 58%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)">
+      <div style="background:var(--bg2);padding:3rem;display:flex;align-items:center;justify-content:center">
+        <div style="width:100%;max-width:380px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-size:.85rem;font-weight:500;color:var(--text)">Sprint Board</div>
+          <div style="padding:1rem;display:flex;gap:.75rem;overflow:hidden">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.75rem">To Do</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem">
+                <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:.625rem;font-size:.78rem;color:var(--text2)">API integration</div>
+                <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:.625rem;font-size:.78rem;color:var(--text2)">Design review</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.75rem">In Progress</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem">
+                <div style="background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.15);border-radius:6px;padding:.625rem;font-size:.78rem;color:var(--text2)">Dashboard UI</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.75rem">Done</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem">
+                <div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:6px;padding:.625rem;font-size:.78rem;color:var(--text2)">Auth system</div>
+                <div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:6px;padding:.625rem;font-size:.78rem;color:var(--text2)">DB schema</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--bg);padding:3rem">
+        <div class="section-tag">Module 02</div>
+        <h2 style="margin:1rem 0 .75rem">Task Management</h2>
+        <p style="max-width:380px">Kanban boards, priority queues, and AI-driven deadline suggestions. Keep every project on track with intelligent task routing and automated status updates.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)">
+      <div style="background:var(--bg);padding:2.5rem"><div class="section-tag">Module 03</div><h3 style="margin:1rem 0 .5rem">CRM</h3><p style="font-size:.875rem">Track every deal with AI lead scoring and churn prediction.</p></div>
+      <div style="background:var(--bg);padding:2.5rem"><div class="section-tag">Module 04</div><h3 style="margin:1rem 0 .5rem">Invoicing</h3><p style="font-size:.875rem">Auto-generate, send, and reconcile invoices with payment tracking.</p></div>
+      <div style="background:var(--bg);padding:2.5rem"><div class="section-tag">Module 05</div><h3 style="margin:1rem 0 .5rem">Automation</h3><p style="font-size:.875rem">Visual workflow builder with 200+ integrations and AI-powered triggers.</p></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:5rem">
+    <a href="#" class="btn btn-primary btn-lg" onclick="showPage('auth');return false">Start building for free →</a>
+  </div>
+</section>
+<footer style="background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;text-align:center"><p style="font-size:.8rem;color:var(--text3)">© 2025 Nexora Inc.</p></footer>
+</div>
+
+<!-- ===================== PRICING PAGE ===================== -->
+<div class="page" id="page-pricing">
+<section style="padding-top:9rem;background:var(--bg);min-height:100vh">
+  <div style="text-align:center;margin-bottom:4rem">
+    <div class="section-tag" style="margin:0 auto 1rem">Pricing</div>
+    <h1>Start free. Scale as you grow.</h1>
+    <p style="max-width:480px;margin:1rem auto;font-size:1.05rem">No setup fees. No hidden costs. Cancel anytime. Every plan includes a 14-day free trial.</p>
+    <div style="display:inline-flex;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:4px;margin-top:1rem">
+      <span style="padding:6px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-size:.85rem;font-weight:500;cursor:pointer">Monthly</span>
+      <span style="padding:6px 18px;border-radius:999px;font-size:.85rem;color:var(--text2);cursor:pointer">Annual <span style="color:#4ade80;font-size:.75rem">–20%</span></span>
+    </div>
+  </div>
+  <div class="pricing-grid" style="max-width:1000px;margin:0 auto">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>$</sup>0<sub>/mo</sub></div>
+      <p class="plan-desc">Ideal for freelancers and individuals just getting started with AI productivity.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>5 active projects</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>AI Assistant (50 queries/mo)</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Basic analytics dashboard</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>5 invoices/month</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>1 user seat</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Community support</li>
+      </ul>
+      <a href="#" class="btn btn-outline" style="width:100%;justify-content:center" onclick="showPage('auth');return false">Get started free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sup>$</sup>49<sub>/mo</sub></div>
+      <p class="plan-desc">The complete toolkit for growing teams and agencies who need full power.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited projects</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited AI queries</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Advanced analytics + exports</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited invoicing + automation</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>CRM with lead scoring</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>10 team seats</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>50+ automation workflows</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Priority email support</li>
+      </ul>
+      <a href="#" class="btn btn-primary" style="width:100%;justify-content:center" onclick="showPage('auth');return false">Start 14-day free trial</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><sup>$</sup>149<sub>/mo</sub></div>
+      <p class="plan-desc">Custom infrastructure for large organizations with advanced security needs.</p>
+      <ul class="plan-features">
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Everything in Pro</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Unlimited team seats</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Custom AI model training</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>SSO (SAML/OIDC)</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Audit logs & compliance</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Dedicated account manager</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>99.9% SLA uptime</li>
+        <li><div class="check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Custom contract & invoicing</li>
+      </ul>
+      <a href="#" class="btn btn-outline" style="width:100%;justify-content:center" onclick="showPage('contact');return false">Contact sales</a>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:4rem;padding:2.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);max-width:600px;margin-left:auto;margin-right:auto;margin-top:3rem">
+    <h3 style="color:var(--text);margin-bottom:.5rem">Need something custom?</h3>
+    <p style="font-size:.9rem;margin-bottom:1.5rem">We work with organizations of all sizes to build custom plans, SLAs, and integrations.</p>
+    <a href="#" class="btn btn-primary" onclick="showPage('contact');return false">Talk to sales →</a>
+  </div>
+</section>
+<footer style="background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;text-align:center"><p style="font-size:.8rem;color:var(--text3)">© 2025 Nexora Inc.</p></footer>
+</div>
+
+<!-- ===================== DASHBOARD PAGE ===================== -->
+<div class="page" id="page-dashboard">
+<section style="padding-top:8rem;padding-bottom:5rem;background:var(--bg2)">
+  <div class="section-tag">Dashboard Preview</div>
+  <h2>Your business command center</h2>
+  <p style="margin-top:.75rem;max-width:520px">A real-time overview of everything that matters. Live metrics, AI insights, task tracking, and your pipeline — all in one intelligent view.</p>
+
+  <div class="dash-preview">
+    <div class="dash-topbar">
+      <div class="dash-title">Nexora Dashboard</div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div class="dash-tabs">
+          <div class="dash-tab active">Overview</div>
+          <div class="dash-tab">Analytics</div>
+          <div class="dash-tab">CRM</div>
+        </div>
+        <div style="font-size:.78rem;color:var(--text3)">May 14, 2025</div>
+      </div>
+    </div>
+
+    <div class="dash-body">
+      <div class="dash-stat">
+        <div class="dash-stat-label">Total Revenue</div>
+        <div class="dash-stat-val">$48,320</div>
+        <div class="dash-stat-chg chg-up">↑ 23.4% this month</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-label">Active Clients</div>
+        <div class="dash-stat-val">142</div>
+        <div class="dash-stat-chg chg-up">↑ 18 new this month</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-label">Tasks Completed</div>
+        <div class="dash-stat-val">384</div>
+        <div class="dash-stat-chg chg-up">↑ 12% vs last week</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-label">Invoices Sent</div>
+        <div class="dash-stat-val">67</div>
+        <div class="dash-stat-chg chg-dn">↓ $3.2k overdue</div>
+      </div>
+    </div>
+
+    <div class="dash-main">
+      <div class="dash-chart-area">
+        <div class="dash-section-title">Revenue trend — last 6 months</div>
+        <div class="line-chart">
+          <svg viewBox="0 0 560 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 120 L80 100 L160 110 L240 75 L320 80 L400 50 L480 30 L560 20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <path d="M0 120 L80 100 L160 110 L240 75 L320 80 L400 50 L480 30 L560 20 L560 160 L0 160 Z" fill="url(#lg)"/>
+            <circle cx="480" cy="30" r="4" fill="white" opacity=".6"/>
+            <circle cx="560" cy="20" r="5" fill="white"/>
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--text3);margin-top:.5rem;padding:0 4px">
+          <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <div class="dash-section-title">Pipeline status</div>
+          <div style="display:flex;flex-direction:column;gap:.625rem">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text2);margin-bottom:4px"><span>Prospecting</span><span>32 deals · $124k</span></div>
+              <div style="height:4px;background:var(--bg3);border-radius:2px"><div style="width:65%;height:100%;background:var(--text);border-radius:2px;opacity:.4"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text2);margin-bottom:4px"><span>Proposal sent</span><span>18 deals · $87k</span></div>
+              <div style="height:4px;background:var(--bg3);border-radius:2px"><div style="width:45%;height:100%;background:var(--text);border-radius:2px;opacity:.5"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text2);margin-bottom:4px"><span>Negotiation</span><span>9 deals · $52k</span></div>
+              <div style="height:4px;background:var(--bg3);border-radius:2px"><div style="width:28%;height:100%;background:var(--text);border-radius:2px;opacity:.7"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text2);margin-bottom:4px"><span>Closed won</span><span>24 deals · $143k</span></div>
+              <div style="height:4px;background:var(--bg3);border-radius:2px"><div style="width:80%;height:100%;background:#4ade80;border-radius:2px;opacity:.7"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-sidebar">
+        <div class="ai-widget">
+          <div class="ai-widget-header"><div class="ai-dot"></div>AI Insights</div>
+          <p class="ai-suggestion">📈 Revenue is up 23% — your agency segment grew 58% this quarter. Consider a targeted upsell campaign.</p>
+          <p class="ai-suggestion" style="margin-top:.5rem">⚠️ 3 clients haven't been contacted in 30+ days. Risk of churn detected.</p>
+          <button class="ai-btn">View at-risk clients →</button>
+        </div>
+
+        <div>
+          <div class="dash-section-title">Recent activity</div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#4ade80"></div>
+              <div class="activity-text">Invoice #1042 paid by Acme Corp</div>
+              <div class="activity-time">2m ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#60a5fa"></div>
+              <div class="activity-text">New lead: Bright Ventures added to CRM</div>
+              <div class="activity-time">18m ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#f59e0b"></div>
+              <div class="activity-text">Automation: onboarding email sent to 4 clients</div>
+              <div class="activity-time">1h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#f87171"></div>
+              <div class="activity-text">Invoice #1039 overdue — follow-up drafted</div>
+              <div class="activity-time">3h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:#4ade80"></div>
+              <div class="activity-text">Sarah closed deal with Peak Co. ($8,500)</div>
+              <div class="activity-time">5h ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-tasks">
+      <div class="dash-section-title">Today's tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check done"></div><div class="task-name done">Send Q2 report to Acme Corp</div><span class="task-pri pri-high">High</span></div>
+        <div class="task-item"><div class="task-check"></div><div class="task-name">Follow up with Peak Co on contract renewal</div><span class="task-pri pri-high">High</span></div>
+        <div class="task-item"><div class="task-check"></div><div class="task-name">Review automation workflow for onboarding</div><span class="task-pri pri-med">Medium</span></div>
+        <div class="task-item"><div class="task-check done"></div><div class="task-name done">Update CRM with new leads from LinkedIn campaign</div><span class="task-pri pri-med">Medium</span></div>
+        <div class="task-item"><div class="task-check"></div><div class="task-name">Prepare invoice batch for July billing cycle</div><span class="task-pri pri-low">Low</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="#" class="btn btn-primary btn-lg" onclick="showPage('auth');return false">Start your free trial →</a>
+  </div>
+</section>
+<footer style="background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;text-align:center"><p style="font-size:.8rem;color:var(--text3)">© 2025 Nexora Inc.</p></footer>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div class="page" id="page-contact">
+<section style="padding-top:9rem;background:var(--bg2);min-height:100vh">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag">Contact</div>
+      <h2 style="margin-top:.75rem;margin-bottom:1rem">Let's talk</h2>
+      <p style="max-width:380px;margin-bottom:3rem">Whether you're ready to start a trial, need a custom enterprise plan, or just have questions — we're here.</p>
+      <div class="contact-info">
+        <div class="contact-point">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div style="font-size:.875rem;font-weight:500;color:var(--text)">Email us</div><div style="font-size:.85rem;color:var(--text3);margin-top:2px">hello@nexora.ai</div></div>
+        </div>
+        <div class="contact-point">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.61-1.34a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div style="font-size:.875rem;font-weight:500;color:var(--text)">Sales</div><div style="font-size:.85rem;color:var(--text3);margin-top:2px">+1 (800) NEXORA-1</div></div>
+        </div>
+        <div class="contact-point">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div><div style="font-size:.875rem;font-weight:500;color:var(--text)">Live chat</div><div style="font-size:.85rem;color:var(--text3);margin-top:2px">Available Mon–Fri, 9am–6pm EST</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 style="margin-bottom:1.5rem;color:var(--text)">Send us a message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>First name</label><input type="text" placeholder="Alex"/></div>
+        <div class="form-group"><label>Last name</label><input type="text" placeholder="Johnson"/></div>
+      </div>
+      <div class="form-group"><label>Work email</label><input type="email" placeholder="alex@company.com"/></div>
+      <div class="form-group"><label>Company</label><input type="text" placeholder="Your company name"/></div>
+      <div class="form-group"><label>I'm interested in</label>
+        <select>
+          <option>Starting a free trial</option>
+          <option>Pro plan inquiry</option>
+          <option>Enterprise pricing</option>
+          <option>Partnership</option>
+          <option>Technical support</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your business and what you need…"></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitContact()">Send message →</button>
+    </div>
+  </div>
+</section>
+<footer style="background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;text-align:center"><p style="font-size:.8rem;color:var(--text3)">© 2025 Nexora Inc.</p></footer>
+</div>
+
+<!-- ===================== AUTH PAGE ===================== -->
+<div class="page" id="page-auth">
+<div id="auth">
+  <div class="auth-container">
+    <div style="text-align:center;margin-bottom:2rem">
+      <div class="nav-logo" style="justify-content:center;margin-bottom:1rem"><span><svg viewBox="0 0 16 16" fill="black"><path d="M8 1L15 5V11L8 15L1 11V5Z"/></svg></span> Nexora</div>
+      <p style="font-size:.9rem">Your AI-powered business platform</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuth('login')">Sign in</div>
+        <div class="auth-tab" onclick="switchAuth('register')">Create account</div>
+      </div>
+
+      <div class="auth-form active" id="auth-login">
+        <button class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text2)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Continue with GitHub
+        </button>
+        <div class="or-divider">or continue with email</div>
+        <div class="form-group"><label>Email address</label><input type="email" placeholder="you@company.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem"><a href="#" style="font-size:.8rem;color:var(--text3);text-decoration:none">Forgot password?</a></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Welcome back to Nexora!')">Sign in →</button>
+        <p style="text-align:center;font-size:.78rem;color:var(--text3);margin-top:1.25rem">By signing in you agree to our <a href="#" style="color:var(--text2)">Terms</a> & <a href="#" style="color:var(--text2)">Privacy Policy</a>.</p>
+      </div>
+
+      <div class="auth-form" id="auth-register">
+        <button class="social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Sign up with Google</button>
+        <div class="or-divider">or create with email</div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" placeholder="Alex"/></div>
+          <div class="form-group"><label>Last name</label><input type="text" placeholder="Johnson"/></div>
+        </div>
+        <div class="form-group"><label>Work email</label><input type="email" placeholder="you@company.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 characters"/></div>
+        <div class="form-group"><label>Company name</label><input type="text" placeholder="Your company"/></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem" onclick="showToast('Welcome to Nexora! Your trial has started.')">Create free account →</button>
+        <p style="text-align:center;font-size:.78rem;color:var(--text3);margin-top:1.25rem">14-day free trial · No credit card required</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  var pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active')}
+  window.scrollTo(0,0);
+  document.getElementById('navLinks').classList.remove('open');
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+window.addEventListener('scroll',function(){
+  var nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',window.scrollY>20);
+});
+function toggleFaq(btn){
+  var item=btn.parentElement;
+  var ans=item.querySelector('.faq-a');
+  var open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight='0';
+    i.querySelector('.faq-a').style.padding='0';
+  });
+  if(!open){
+    item.classList.add('open');
+    ans.style.maxHeight=ans.scrollHeight+'px';
+  }
+}
+function switchAuth(tab){
+  document.querySelectorAll('.auth-tab').forEach(function(t,i){t.classList.toggle('active',i===(tab==='login'?0:1))});
+  document.getElementById('auth-login').classList.toggle('active',tab==='login');
+  document.getElementById('auth-register').classList.toggle('active',tab==='register');
+}
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},3500);
+}
+function submitContact(){showToast('Message sent! We\'ll reply within 24 hours.')}
+function aiChat(){
+  var inp=document.getElementById('aiInput');
+  if(!inp.value.trim())return;
+  var msgs=document.querySelector('#ai .ai-messages');
+  var um=document.createElement('div');um.className='ai-msg user';um.textContent=inp.value;
+  msgs.appendChild(um);
+  var bm=document.createElement('div');bm.className='ai-msg bot';bm.textContent='Processing your request… I\'ll analyze your business data and get back to you with actionable insights.';
+  setTimeout(function(){msgs.appendChild(bm);msgs.scrollTop=msgs.scrollHeight},600);
+  inp.value='';msgs.scrollTop=msgs.scrollHeight;
+}
+document.getElementById('aiInput').addEventListener('keydown',function(e){if(e.key==='Enter')aiChat()});
+</script>
+</body>
+</html>
